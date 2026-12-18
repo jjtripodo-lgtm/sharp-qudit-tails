@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: Sharp communication tails for exact qudit simulation
+  description: >-
+    How fast can the probability of needing more than x classical messages
+    decay when simulating a quantum system exactly? For each dimension d ≥ 4,
+    a shared random seed specifies the available alphabet size L independently
+    of the inputs. One jointly measurable protocol reproduces the Born rule
+    for all density matrices and finite POVMs with probability of L > x at
+    most C_d times x raised to −1/(d−2) for all x ≥ 1. Conversely, every
+    jointly measurable exact protocol, even for pure states and binary
+    rank-one tests, has infinite moment of order 1/(d−2) and admits no
+    larger power-law tail exponent.
+  authors: ["John Tripodo"]
+  responsible_maintainers: ["John Tripodo"]
+  license: Apache-2.0
+
+sources:
+  - title: Sharp communication tails for exact qudit simulation
+    authors: ["John Tripodo"]
+    type: paper
+    id: "John Tripodo, manuscript dated 18 December 2026"
+    location: "Model and result, Sharp tail theorem, parts 1 and 2"
+    relationship: formalizes
+    note: >-
+      The manuscript supplied the model and theorem. The agents extended the
+      partial Lean development for the manuscript. The Lean proof uses angular
+      differences for locality and a measurable Gram decomposition with a
+      distributed reserve for the simulation.
+      Novelty and priority have not been independently established here.
+  - title: The cost of classically simulating quantum communication is as high as it could be
+    authors: ["R. Castellano", "P. Sekatski", "N. Brunner"]
+    type: paper
+    id: "arXiv:2610.19060v2"
+    location: "Section V"
+    relationship: background
+    note: >-
+      Tripodo's manuscript attributes the tail-exponent question to this work.
+      This citation follows the manuscript. No theorem from it is assumed.
+related_formalizations: []
+
+classification:
+  arxiv: ["quant-ph", "cs.IT"]
+
+status:
+  scope: >-
+    Both parts of the Sharp tail theorem for fixed integer dimensions d ≥ 4.
+    The alphabet size counts available messages for a given seed. The results
+    do not cover input-dependent variable-length coding or lower dimensions.
+    No unresolved proof gaps are known in the two selected results. The two
+    placeholders in Challenge.lean specify the statements for Comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: PaperOne.achievability
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PaperOne.obstruction
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Multiple agents developed Lean proofs in parallel, checked them with
+        Lean and Mathlib, integrated the proofs, and inspected the statements
+        and axiom dependencies.
+      prompting_notes: >-
+        The author requested completion and independent checking of both
+        directions of the theorem and preparation of the public repository.
+  notes: >-
+    The author also reports AI assistance with mathematical arguments,
+    manuscript preparation and numerical tests. Earlier model details are
+    unavailable here. Those tests play no role in
+    the formal deductions.
+
+fidelity:
+  divergences: >-
+    The statement uses Gram matrices for positive semidefinite matrices and
+    real parts for the traces, which are real on these inputs. Outcomes and
+    labels start at zero. Empty measurements cannot sum to the identity for
+    d ≥ 4. The binary converse allows phase-dependent unit-vector inputs and
+    expresses divergence through nonintegrability of a measurable nonnegative
+    function. It also explicitly rules out all larger power-law exponents.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Agents checked the protocol quantifiers, matrix conventions, critical
+    exponent and measurability conditions against the manuscript and inspected
+    the Lean axiom dependencies. No human peer review is claimed.
+
+alignment:
+  namespace: PaperOne
+  statements:
+    - source: "Sharp tail theorem, part 1"
+      lean: PaperOne.achievability
+      module: Solution
+      status: proved
+    - source: "Sharp tail theorem, part 2"
+      lean: PaperOne.obstruction
+      module: Solution
+      status: proved
