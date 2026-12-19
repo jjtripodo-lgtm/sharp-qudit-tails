@@ -9,6 +9,10 @@ How large must the message alphabet be when two parties simulate a quantum syste
 
 For example, in dimension four a tail of order 1/√x is possible, while the mean of √L must diverge. The cost counts available messages at each seed. Unbounded shared randomness and local computation are allowed.
 
+## Prior work
+
+Maciej Nowicki and Eve (ChatGPT) stated the same sharp exponent and critical-moment divergence in [*Haeōri ∿ Ŋuel* (Zenodo, 17 December 2026)](https://doi.org/10.5281/zenodo.25339308), before the first version of the manuscript. Version 1 omitted this citation. This repository gives separate Lean proofs and claims no priority for the theorem.
+
 ## Read the proofs
 
 [Challenge.lean](Challenge.lean) isolates the definitions and statements. Its two placeholders specify the comparison targets. [Solution.lean](Solution.lean) contains the complete proofs with no placeholders. The two main theorems appear at the end of the file in namespace PaperOne.
